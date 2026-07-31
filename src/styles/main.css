@@ -1,0 +1,225 @@
+/* ─────────────────────────────────────────
+   Layout principal
+───────────────────────────────────────── */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-image: url(../images/wall.png);
+  background-size: cover;
+  background-position: center;
+}
+
+/* ─────────────────────────────────────────
+   Menu / HUD
+───────────────────────────────────────── */
+.menu {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+
+  height: 90px;
+  width: 100%;
+  background-color: #000000;
+  color: #ffffff;
+  border-bottom: 5px solid #ffd700;
+  flex-shrink: 0;
+}
+
+.menu-label {
+  color: #ff4444;
+  font-size: clamp(0.4rem, 1.2vw, 0.6rem);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+.menu-value {
+  color: #ffd700;
+  font-size: clamp(0.9rem, 3vw, 1.4rem);
+}
+
+.menu-lives {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.player-img {
+  height: clamp(36px, 8vw, 55px);
+}
+
+/* ─────────────────────────────────────────
+   Painel de jogo (grid 3×3)
+───────────────────────────────────────── */
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+}
+
+.panel-row {
+  display: flex;
+  gap: 4px;
+}
+
+.square {
+  width: clamp(90px, 22vw, 150px);
+  height: clamp(90px, 22vw, 150px);
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  background-color: #61fdc9;
+  cursor: pointer;
+  transition: filter 0.1s ease, transform 0.08s ease;
+}
+
+.square:hover {
+  filter: brightness(1.18);
+}
+
+.square:active {
+  transform: scale(0.93);
+}
+
+.enemy {
+  background-image: url(../images/ralph.png);
+  background-size: cover;
+  background-position: center;
+  animation: appear 0.15s ease-out;
+}
+
+@keyframes appear {
+  from {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Overlays (tela de início e game over)
+───────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.93);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  z-index: 100;
+  padding: 2rem;
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* Ralph animado na tela de início */
+.overlay-ralph {
+  width: clamp(80px, 18vw, 130px);
+  image-rendering: pixelated;
+  animation: bounce 0.9s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(4deg);
+  }
+}
+
+/* Título das telas */
+.overlay-title {
+  font-size: clamp(1.8rem, 7vw, 3.5rem);
+  color: #ffd700;
+  text-shadow:
+    4px 4px 0 #b8860b,
+    7px 7px 0 #000;
+  line-height: 1.5;
+}
+
+.game-over-title {
+  color: #ff3333;
+  text-shadow:
+    4px 4px 0 #880000,
+    7px 7px 0 #000;
+  animation: flicker 1.8s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  45%, 55% {
+    opacity: 0.65;
+  }
+}
+
+/* Subtítulo e regras */
+.overlay-subtitle {
+  color: #aaaaaa;
+  font-size: clamp(0.5rem, 1.4vw, 0.7rem);
+  max-width: 340px;
+  line-height: 2;
+}
+
+.overlay-rules {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  color: #ffffff;
+  font-size: clamp(0.45rem, 1.3vw, 0.65rem);
+}
+
+/* Placar final */
+.final-score-display {
+  color: #cccccc;
+  font-size: clamp(0.5rem, 1.4vw, 0.7rem);
+  line-height: 2;
+}
+
+.final-score-display #final-score {
+  display: block;
+  color: #ffd700;
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  text-shadow: 4px 4px 0 #b8860b;
+  margin-top: 0.5rem;
+}
+
+/* Botões */
+.overlay-btn {
+  padding: 0.85rem 2.2rem;
+  background: #ffd700;
+  color: #000;
+  border: none;
+  font-family: "Press Start 2P", system-ui;
+  font-size: clamp(0.6rem, 2vw, 0.85rem);
+  cursor: pointer;
+  border-bottom: 5px solid #a07700;
+  border-right: 4px solid #a07700;
+  transition: background 0.1s, transform 0.1s, border-bottom-width 0.1s;
+  margin-top: 0.4rem;
+}
+
+.overlay-btn:hover {
+  background: #ffe84d;
+  transform: translateY(-3px);
+  border-bottom-width: 8px;
+}
+
+.overlay-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
